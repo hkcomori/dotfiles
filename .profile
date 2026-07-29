@@ -67,4 +67,21 @@ export ANSIBLE_ENABLE_TASK_DEBUGGER=yes
 export ANSIBLE_COLLECTIONS_PATH=./.ansible/collections:~/.ansible/collections:/usr/share/ansible/collections
 export ANSIBLE_ROLES_PATH=./.ansible/roles:~/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
 
-export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+# Set SSH_AUTH_SOCK to gpg-agent's SSH socket if available
+# Fall back to starting a user-scoped ssh-agent instance otherwise
+if [ -z "$SSH_AUTH_SOCK" ] || [ ! -S "$SSH_AUTH_SOCK" ]; then
+    gpg_ssh_sock="$(gpgconf --list-dirs agent-ssh-socket 2>/dev/null)"
+
+    if [ -n "$gpg_ssh_sock" ] && [ -S "$gpg_ssh_sock" ]; then
+        export SSH_AUTH_SOCK="$gpg_ssh_sock"
+        export SSH_DEFAULT_KEY="$HOME/.ssh/id_gpg.pub"
+    else
+        mkdir -p "$XDG_RUNTIME_DIR/ssh"
+        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh/agent.sock"
+        export SSH_DEFAULT_KEY="$HOME/.ssh/id_ed25519"
+
+        if ! pgrep -u "$USER" ssh-agent > /dev/null; then
+            ssh-agent -a "$SSH_AUTH_SOCK" > /dev/null
+        fi
+    fi
+fi

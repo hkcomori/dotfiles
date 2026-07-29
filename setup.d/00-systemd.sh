@@ -4,6 +4,7 @@
 
 ensure_link \
     .local/bin/snapshot \
+    .config/environment.d/10-ssh_default_key.conf \
     .config/snapshot.d/windows.env.sh \
     .config/systemd/user/snapshot@.service \
     .config/systemd/user/snapshot-morning@.timer \
