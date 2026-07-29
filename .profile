@@ -47,7 +47,9 @@ fi
 PATH=".venv/bin:$PATH"
 
 # set PATH so it includes Rust environment variables
-. "$HOME/.cargo/env"
+if [ -f "$HOME/.cargo/env" ] ; then
+    . "$HOME/.cargo/env"
+fi
 
 # Remove trailing slash in XDG_RUNTIME_DIR (for WSL)
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR%/}"
