@@ -46,6 +46,9 @@ fi
 # set PATH so it includes project's private bin
 PATH=".venv/bin:$PATH"
 
+# set PATH so it includes Rust environment variables
+. "$HOME/.cargo/env"
+
 # Remove trailing slash in XDG_RUNTIME_DIR (for WSL)
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR%/}"
 
