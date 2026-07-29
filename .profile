@@ -74,7 +74,7 @@ export ANSIBLE_ROLES_PATH=./.ansible/roles:~/.ansible/roles:/usr/share/ansible/r
 if [ -z "$SSH_AUTH_SOCK" ] || [ ! -S "$SSH_AUTH_SOCK" ]; then
     gpg_ssh_sock="$(gpgconf --list-dirs agent-ssh-socket 2>/dev/null)"
 
-    if [ -n "$gpg_ssh_sock" ] && systemctl --user is-active --quiet gpg-ssh-agent.socket 2>/dev/null; then
+    if [ -n "$gpg_ssh_sock" ] && systemctl --user is-active --quiet gpg-agent-ssh.socket 2>/dev/null; then
         export SSH_AUTH_SOCK="$gpg_ssh_sock"
         export SSH_DEFAULT_KEY="$HOME/.ssh/id_gpg.pub"
     else
