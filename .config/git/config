@@ -34,7 +34,6 @@
 	st = status
 [credential]
 	helper = cache
-	helper = git-credential-manager
 	credentialStore  = cache
 	cacheOptions  = "--timeout 15552000"
 
