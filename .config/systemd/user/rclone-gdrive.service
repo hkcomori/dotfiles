@@ -1,0 +1,18 @@
+[Unit]
+Description=rclone Google Drive Mount
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -c '\
+  if [ -f /etc/profile ]; then \
+    source /etc/profile; \
+  fi; \
+  exec /usr/bin/rclone mount --config %h/.config/rclone/rclone.conf gdrive: %h/mnt/g --vfs-cache-mode full \
+'
+ExecStop=/usr/bin/fusermount -u %h/mnt/g
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

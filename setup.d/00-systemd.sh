@@ -8,7 +8,8 @@ ensure_link \
     .config/snapshot.d/windows.env.sh \
     .config/systemd/user/snapshot@.service \
     .config/systemd/user/snapshot-morning@.timer \
-    .config/systemd/user/ssh-tunnel@.service
+    .config/systemd/user/ssh-tunnel@.service \
+    .config/systemd/user/rclone-gdrive.service
 
 ln -fFs snapshot@.service $HOME/.config/systemd/user/snapshot-morning@.service
 
