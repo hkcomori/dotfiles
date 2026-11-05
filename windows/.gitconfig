@@ -1,0 +1,14 @@
+# Windows-only overrides.
+# ~/.gitconfig is read after ~/.config/git/config (and the files it includes),
+# so these values win over the shared configuration.
+
+# Sign commits with a plain SSH key instead of GPG.
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	# Use the Windows OpenSSH so that it can talk to the Windows ssh-agent
+	program = C:/Windows/System32/OpenSSH/ssh-keygen.exe
+[user]
+	signingkey = ~/.ssh/id_ed25519.pub
+[core]
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
