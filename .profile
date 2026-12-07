@@ -69,6 +69,11 @@ export ANSIBLE_ENABLE_TASK_DEBUGGER=yes
 export ANSIBLE_COLLECTIONS_PATH=./.ansible/collections:~/.ansible/collections:/usr/share/ansible/collections
 export ANSIBLE_ROLES_PATH=./.ansible/roles:~/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
 
+# Import env:PLAYWRIGHT_AUTH_DIR from Windows
+if dir_win=$(powershell.exe -NoProfile -Command '$env:PLAYWRIGHT_AUTH_DIR' 2>/dev/null | tr -d '\r') && [ -n "$dir_win" ]; then
+    export PLAYWRIGHT_AUTH_DIR=$(wslpath -u "$dir_win")
+fi
+
 # Set SSH_AUTH_SOCK to gpg-agent's SSH socket if available
 # Fall back to starting a user-scoped ssh-agent instance otherwise
 if [ -z "$SSH_AUTH_SOCK" ] || [ ! -S "$SSH_AUTH_SOCK" ]; then
