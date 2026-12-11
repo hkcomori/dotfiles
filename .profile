@@ -61,8 +61,8 @@ fi
 
 # if running on WSL
 if which wslpath &>/dev/null; then
-    export WIN_USER="$(powershell.exe '$env:USERNAME' | sed -e 's/\r//g')"
-    export WIN_HOME="$(wslpath "$(powershell.exe '$env:USERPROFILE' | sed -e 's/\r//g')")"
+    export WIN_USER="$(powershell.exe '$env:USERNAME' </dev/null | sed -e 's/\r//g')"
+    export WIN_HOME="$(wslpath "$(powershell.exe '$env:USERPROFILE' </dev/null | sed -e 's/\r//g')")"
 fi
 
 export ANSIBLE_ENABLE_TASK_DEBUGGER=yes
@@ -70,7 +70,7 @@ export ANSIBLE_COLLECTIONS_PATH=./.ansible/collections:~/.ansible/collections:/u
 export ANSIBLE_ROLES_PATH=./.ansible/roles:~/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
 
 # Import env:PLAYWRIGHT_AUTH_DIR from Windows
-if dir_win=$(powershell.exe -NoProfile -Command '$env:PLAYWRIGHT_AUTH_DIR' 2>/dev/null | tr -d '\r') && [ -n "$dir_win" ]; then
+if dir_win=$(powershell.exe -NoProfile -Command '$env:PLAYWRIGHT_AUTH_DIR' </dev/null 2>/dev/null | tr -d '\r') && [ -n "$dir_win" ]; then
     export PLAYWRIGHT_AUTH_DIR=$(wslpath -u "$dir_win")
 fi
 
